@@ -1,0 +1,74 @@
+services:
+  flask:
+    build:
+      context: .
+      dockerfile: flask_dockerfile
+    read_only: true                          # root filesystem can't be modified
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m # only scratch space, can't run programs from it
+    volumes:
+      - ./logs/flask:/app/logs               # audit log persists on the host
+    environment:
+      - TZ=UTC
+    secrets:
+      - vault_master_key
+      - flask_session_key
+      - vault_tokens.json
+      - vault_seed.json
+    cap_drop: [ALL]                          # no Linux capabilities
+    security_opt:
+      - no-new-privileges:true               # can't gain privileges (e.g. via setuid)
+    pids_limit: 100
+    mem_limit: 256m
+    cpus: 0.5
+    networks: [backend]
+    expose: ["5000"]                         # reachable by nginx only, not published
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx_dockerfile
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m
+    volumes:
+      - ./logs/nginx:/var/log/nginx
+    environment:
+      - TZ=UTC
+    secrets:
+      - tls_cert
+      - tls_key
+    ports:
+      - "443:8443"                           # HTTPS
+      - "80:8080"                            # redirect to HTTPS only
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 100
+    mem_limit: 128m
+    cpus: 0.5
+    networks: [frontend, backend]
+    depends_on:
+      flask:
+        condition: service_healthy           # wait for Flask's healthcheck to pass
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+    restart: unless-stopped
+
+networks:
+  frontend: {}
+  backend:
+    internal: true                           # no route out to the internet or LAN
+
+secrets:
+  vault_master_key:  { file: ./secrets/vault_master_key }
+  flask_session_key: { file: ./secrets/flask_session_key }
+  vault_tokens.json: { file: ./secrets/vault_tokens.json }
+  vault_seed.json:   { file: ./secrets/vault_seed.json }
+  tls_cert:          { file: ./secrets/tls.crt }
+  tls_key:           { file: ./secrets/tls.key }

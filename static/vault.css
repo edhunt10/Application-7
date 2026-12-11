@@ -1,0 +1,60 @@
+/* Secrets Vault styling. Loaded as a file: no inline styles, so the CSP stays strict. */
+body {
+  font-family: sans-serif;
+  background: #f4f5f7;
+  color: #1f2328;
+  max-width: 44rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+h1 { margin-bottom: 1rem; }
+h2 { font-size: 1.1rem; margin: 0 0 0.6rem; }
+
+.card {
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.session { border-left: 4px solid #0969da; }
+.session p { margin: 0.2rem 0; }
+.perms { color: #57606a; font-size: 0.9rem; }
+
+label { display: block; margin-top: 0.6rem; font-size: 0.9rem; font-weight: 600; }
+input, select {
+  width: 100%;
+  padding: 0.45rem;
+  margin-top: 0.2rem;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 1rem;
+}
+button {
+  margin-top: 0.8rem;
+  padding: 0.45rem 1.1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #0969da;
+  color: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+button:hover { filter: brightness(0.92); }
+button.secondary { background: #6e7781; }
+button.danger { background: #cf222e; }
+
+pre {
+  margin: 0;
+  padding: 0.8rem;
+  min-height: 1.5rem;
+  border-radius: 6px;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+pre.success { background: #dafbe1; border-color: #1a7f37; color: #0f5323; }
+pre.error   { background: #ffebe9; border-color: #cf222e; color: #82071e; }
+p.error     { color: #cf222e; margin: 0.5rem 0 0; }

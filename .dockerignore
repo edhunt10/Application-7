@@ -1,0 +1,10 @@
+secrets/
+logs/
+__pycache__/
+venv/
+.git/
+*.key
+ci-reports/
+ci/
+tests/
+Jenkinsfile

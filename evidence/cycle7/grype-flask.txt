@@ -1,0 +1,13 @@
+NAME     INSTALLED  FIXED IN  TYPE    VULNERABILITY    SEVERITY    EPSS         RISK   
+python   3.13.18    3.16.0    binary  CVE-2026-107784  Medium      1.2% (69th)  0.7    
+python   3.13.18    3.15.0a6  binary  CVE-2025-15367   Medium      0.4% (33rd)  0.2    
+busybox  1.37.0               binary  CVE-2025-60876   Medium      0.3% (25th)  0.2    
+python   3.13.18    3.16.0a2  binary  CVE-2026-124249  Medium      0.3% (19th)  0.1    
+python   3.13.18    3.16.0    binary  CVE-2026-116566  Medium      0.3% (18th)  0.1    
+python   3.13.18    3.16.0    binary  CVE-2026-115559  Medium      0.2% (10th)  0.1    
+python   3.13.18    3.16.0    binary  CVE-2026-16052   Low         0.4% (33rd)  < 0.1  
+python   3.13.18    3.16.0    binary  CVE-2026-103995  Low         0.4% (35th)  < 0.1  
+python   3.13.18    3.16.0    binary  CVE-2026-115791  Medium      0.2% (5th)   < 0.1  
+busybox  1.37.0               binary  CVE-2025-46394   Low         0.2% (8th)   < 0.1  
+busybox  1.37.0               binary  CVE-2024-58251   Low         0.2% (7th)   < 0.1  
+python   3.13.18    3.16.0a2  binary  CVE-2026-19552   Negligible  0.3% (23rd)  < 0.1

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>Secrets Vault</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vault.css') }}">
+</head>
+<body>
+  <h1>Secrets Vault</h1>
+
+  {% if not user %}
+    <section class="card">
+    <h2>Log in</h2>
+    <form id="login-form">
+      <label for="token">Access token</label>
+      <input id="token" name="token" type="password" autocomplete="off" required>
+      <button type="submit">Log in</button>
+    </form>
+    <p id="login-error" class="error"></p>
+    </section>
+  {% else %}
+    <div class="card session">
+      <p>Logged in as <strong>{{ user }}</strong> ({{ role }})</p>
+      <p class="perms">
+        {% if role == "admin" %}You can look up, search, store and delete secrets.
+        {% elif role == "writer" %}You can look up, search and store secrets.
+        {% else %}You can look up and search secrets (read-only).{% endif %}
+      </p>
+      <form id="logout-form"><button type="submit" class="secondary">Log out</button></form>
+    </div>
+
+    <section class="card">
+    <h2>Look up a secret</h2>
+    <form id="lookup-form">
+      <label for="lookup-name">Secret name</label>
+      <input id="lookup-name" name="name" required>
+      <button type="submit">Look up</button>
+    </form>
+    </section>
+
+    <section class="card">
+    <h2>Search secret names</h2>
+    <form id="search-form">
+      <label for="search-q">Name contains (leave empty to list all)</label>
+      <input id="search-q" name="q">
+      <button type="submit">Search</button>
+    </form>
+    </section>
+
+    {% if role in ("writer", "admin") %}
+    <section class="card">
+    <h2>Store a secret</h2>
+    <form id="store-form">
+      <label for="store-name">Secret name</label>
+      <input id="store-name" name="name" required>
+      <label for="store-value">Secret value</label>
+      <input id="store-value" name="value" type="password" autocomplete="off" required>
+      <label for="store-ttl">Expires after</label>
+      <select id="store-ttl" name="ttl_seconds">
+        <option value="3600">1 hour</option>
+        <option value="86400" selected>24 hours</option>
+        <option value="604800">7 days</option>
+      </select>
+      <button type="submit">Store</button>
+    </form>
+    </section>
+    {% endif %}
+
+    {% if role == "admin" %}
+    <section class="card">
+    <h2>Delete a secret</h2>
+    <form id="delete-form">
+      <label for="delete-name">Secret name</label>
+      <input id="delete-name" name="name" required>
+      <button type="submit" class="danger">Delete</button>
+    </form>
+    </section>
+    {% endif %}
+
+    <section class="card">
+    <h2>Result</h2>
+    <pre id="result" aria-live="polite"></pre>
+    </section>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='vault.js') }}"></script>
+</body>
+</html>
+

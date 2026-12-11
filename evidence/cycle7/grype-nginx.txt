@@ -1,0 +1,4 @@
+NAME     INSTALLED  TYPE    VULNERABILITY   SEVERITY  EPSS         RISK   
+busybox  1.37.0     binary  CVE-2025-60876  Medium    0.3% (25th)  0.2    
+busybox  1.37.0     binary  CVE-2025-46394  Low       0.2% (8th)   < 0.1  
+busybox  1.37.0     binary  CVE-2024-58251  Low       0.2% (7th)   < 0.1

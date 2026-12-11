@@ -1,0 +1,39 @@
+FROM python:3.13-alpine AS build
+RUN python -m venv /opt/venv
+ENV PATH=/opt/venv/bin:$PATH
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt \
+ && pip uninstall -y pip
+
+FROM python:3.13-alpine
+
+#Patch OS packages, create a non-root user, then remove the installers
+RUN apk upgrade --no-cache \
+ && addgroup -S -g 10001 appgroup \
+ && adduser -S -D -H -u 10001 -G appgroup -s /sbin/nologin appuser \
+ && python -m pip uninstall -y pip \
+ && rm -rf /sbin/apk /etc/apk /lib/apk /usr/share/apk /var/cache/apk
+
+COPY --from=build /opt/venv /opt/venv
+
+#App code - appuser can read it but not change it
+WORKDIR /app
+COPY flask_app.py /app/flask_app.py
+COPY templates /app/templates
+COPY static /app/static
+
+RUN mkdir -p /app/logs && chown appuser:appgroup /app/logs && chmod 750 /app/logs
+
+ENV PATH=/opt/venv/bin:$PATH \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    TZ=UTC \
+    HOME=/tmp
+
+USER 10001:10001
+EXPOSE 5000
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/healthz')" || exit 1
+
+CMD ["gunicorn", "--preload", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "--worker-tmp-dir", "/tmp", "flask_app:app"]

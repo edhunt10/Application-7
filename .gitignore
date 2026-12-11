@@ -1,0 +1,6 @@
+secrets/
+logs/
+__pycache__/
+venv/
+*.key
+ci-reports/
